@@ -1,12 +1,12 @@
 const CACHE_PREFIX = 'cp-offline-shopping-assistant-' + self.registration.scope + '-';
-const CACHE_NAME = `${CACHE_PREFIX}ios-pwa-v17-cptf-wave`;
+const CACHE_NAME = `${CACHE_PREFIX}ios-pwa-v28-cp33-import`;
 const APP_SHELL = [
   './index_ios.html',
-  './manifest.webmanifest?v=wave-1',
-  './icons/apple-touch-icon.png?v=wave-1',
-  './icons/icon-192.png?v=wave-1',
-  './icons/icon-512.png?v=wave-1',
-  './icons/icon-maskable-512.png?v=wave-1'
+  './manifest.webmanifest?v=flame-1',
+  './icons/apple-touch-icon.png?v=flame-1',
+  './icons/icon-192.png?v=flame-1',
+  './icons/icon-512.png?v=flame-1',
+  './icons/icon-maskable-512.png?v=flame-1'
 ];
 const IOS_ENTRY_PATH = new URL('./index_ios.html', self.registration.scope).pathname;
 const APP_SHELL_PATHS = new Set(
@@ -53,7 +53,8 @@ self.addEventListener('fetch', event => {
         })
         .catch(async () =>
           (await caches.match(request)) ||
-          caches.match('./index_ios.html')
+          (await caches.match('./index_ios.html')) ||
+          caches.match(request, { ignoreSearch: true })
         )
     );
     return;
@@ -62,8 +63,10 @@ self.addEventListener('fetch', event => {
   if (!APP_SHELL_PATHS.has(url.pathname)) return;
 
   event.respondWith(
-    caches.match(request).then(cached => {
+    caches.match(request).then(async cached => {
       if (cached) return cached;
+      const fallback = await caches.match(request, { ignoreSearch: true });
+      if (fallback) return fallback;
       return fetch(request).then(async response => {
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);

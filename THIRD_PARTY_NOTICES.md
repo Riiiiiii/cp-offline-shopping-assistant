@@ -2,7 +2,7 @@
 
 本项目包含来自第三方开源项目的图标和字体资源。以下许可声明适用于对应的第三方内容，不改变本项目其他代码和内容所采用的许可证。
 
-当前使用的 Lucide 图标包括：`star`、`map-pinned`、`heart`、`circle-plus`、`toilet`、`message-circle`、`shirt`、`luggage`、`move-up-right`、`trash-2` 和 `utensils`。
+当前使用的 Lucide 图标包括：`flame-kindling`、`map-pinned`、`heart`、`circle-plus`、`toilet`、`message-circle`、`shirt`、`luggage`、`trash-2`、`utensils` 和 `pencil`。
 
 许可来源：[Lucide License](https://lucide.dev/license)
 
