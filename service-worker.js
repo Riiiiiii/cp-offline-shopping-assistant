@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'cp-offline-shopping-assistant-' + self.registration.scope + '-';
-const CACHE_NAME = CACHE_PREFIX + 'ios-pwa-v32-cp33-recovery';
+const CACHE_NAME = CACHE_PREFIX + 'ios-pwa-v34-cp33-opentime';
 const APP_SHELL = [
   './index_ios.html',
   './manifest.webmanifest?v=flame-1',
